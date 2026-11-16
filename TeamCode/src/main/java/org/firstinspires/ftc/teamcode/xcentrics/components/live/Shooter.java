@@ -78,7 +78,8 @@ public class Shooter extends Component {
 
     @Override
     public void updateTelemetry(Telemetry telemetry) {
-        robot.addData("fly target:", LauncherConfig.TARGET_VELO);
+        robot.addData("fly target:", TARGET_SPEED);
+        robot.addData("fly speed: ",toRPM(fly.motor.getVelocity()));
         super.updateTelemetry(telemetry);
     }
 

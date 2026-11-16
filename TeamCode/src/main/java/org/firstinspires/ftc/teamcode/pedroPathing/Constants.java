@@ -39,9 +39,10 @@ public class Constants {
             }
     );
     public static ThreeWheelIMUConfig localizerConfig = new ThreeWheelIMUConfig(c -> {
-        c.leftEncoderName.set("BL");
-        c.rightEncoderName.set("FR");
-        c.strafeEncoderName.set("BR");
+        c.leftEncoderName.set("FL");
+        c.rightEncoderName.set("BR");
+        c.strafeEncoderName.set("BL");
+
         c.imuName.set("imu");
         c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
