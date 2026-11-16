@@ -80,36 +80,37 @@ public class TeleopLive extends LiveTeleopBase {
                 0 - gamepad1.left_stick_y,
                 0 - gamepad1.left_stick_x,
                 0 - gamepad1.right_stick_x);
+        robot.follower.manual(drivePowers);
 
-
-        if(gamepad1.left_bumper){
-            DrivePowers lockedPowers;
-            if(robot.follower.pose().y() <= 70){
-                lockedPowers = ManualDrive.headingLock(
-                        robot.follower,
-                        new PIDController(p,0,0),
-                        drivePowers,
-                        Math.toRadians(270)
-                );
-            } else {
-                lockedPowers = ManualDrive.headingLock(
-                        robot.follower,
-                        new PIDController(p,0,0),
-
-                        drivePowers,
-                        Math.toRadians(90)
-                );
-            }
-            ManualDrive.driveOrHold(
-                    robot.follower,
-                    lockedPowers
-            );
-        } else {
-            ManualDrive.driveOrHold(
-                    robot.follower,
-                    drivePowers
-            );
-        }
+//
+//        if(gamepad1.left_bumper){
+//            DrivePowers lockedPowers;
+//            if(robot.follower.pose().y() <= 70){
+//                lockedPowers = ManualDrive.headingLock(
+//                        robot.follower,
+//                        new PIDController(p,0,0),
+//                        drivePowers,
+//                        Math.toRadians(270)
+//                );
+//            } else {
+//                lockedPowers = ManualDrive.headingLock(
+//                        robot.follower,
+//                        new PIDController(p,0,0),
+//
+//                        drivePowers,
+//                        Math.toRadians(90)
+//                );
+//            }
+//            ManualDrive.driveOrHold(
+//                    robot.follower,
+//                    lockedPowers
+//            );
+//        } else {
+//            ManualDrive.driveOrHold(
+//                    robot.follower,
+//                    drivePowers
+//            );
+//        }
 
         if(gamepad1.y) {
             robot.shooter.spinUp();

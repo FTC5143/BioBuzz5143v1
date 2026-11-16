@@ -36,6 +36,8 @@ public class intake extends Component {
 
     @Override
     public void startup() {
+        raiseFlower();
+        flower.update();
         super.startup();
     }
 

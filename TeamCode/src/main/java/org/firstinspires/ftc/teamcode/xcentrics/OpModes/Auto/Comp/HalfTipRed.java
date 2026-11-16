@@ -52,6 +52,7 @@ public class HalfTipRed extends LiveAutoBase {
                 if(!robot.follower.isBusy()){
                     robot.intake.raiseFlower();
                     followPath(paths.scoreFlowerPOWER());
+                    robot.intake.raiseFlower();
                     autoState++;
                     break;
                 }
