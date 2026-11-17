@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.Comp;
 
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.canvas.Canvas;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
@@ -15,11 +13,10 @@ public class TwoTipAuto extends LiveAutoBase {
     private Paths1 paths = new Paths1();
 
     // Initialize FtcDashboard instance
-    private FtcDashboard dashboard;
+
 
     @Override
     public void on_init() {
-        dashboard = FtcDashboard.getInstance();
         robot.follower.setPose(new Pose(55.4978, 9.0044, Math.toRadians(-90)));
         autoState = 0;
     }
@@ -134,33 +131,33 @@ public class TwoTipAuto extends LiveAutoBase {
         }
 
         // Call the dashboard drawing method
-        drawRobotToDashboard();
+        //drawRobotToDashboard();
     }
-
-    /**
-     * Draws the robot's current pose to FTC Dashboard using a circle and a heading line.
-     */
-    private void drawRobotToDashboard() {
-        TelemetryPacket packet = new TelemetryPacket();
-        Canvas fieldOverlay = packet.fieldOverlay().drawImage("C:\\Users\\robotics5143_crxcs\\StudioProjects\\BioBuzz5143v1\\TeamCode\\src\\main\\java\\org\\firstinspires\\ftc\\teamcode\\xcentrics\\OpModes\\TeleOp\\Comp\\biobuzz-custom-field-images-meepmeep-compatible-printer-v0-834lq6c925ph1.png",0,0,144,144);
-
-        Pose currentPose = robot.follower.pose();
-        double robotRadius = 9.0; // Assuming a 18x18 inch robot (9 inch radius)
-
-        // Draw robot body (Circle)
-        fieldOverlay.setStrokeWidth(1);
-        fieldOverlay.setStroke("#3F51B5"); // Indigo color
-        fieldOverlay.strokeCircle(currentPose.x(), currentPose.y(), robotRadius);
-
-        // Calculate and draw heading line
-        double heading = currentPose.heading();
-        double lineEndX = currentPose.x() + robotRadius * Math.cos(heading);
-        double lineEndY = currentPose.y() + robotRadius * Math.sin(heading);
-
-        fieldOverlay.setStroke("#FF9800"); // Orange color for heading
-        fieldOverlay.strokeLine(currentPose.x(), currentPose.y(), lineEndX, lineEndY);
-
-        // Send the packet to FTC Dashboard
-        dashboard.sendTelemetryPacket(packet);
-    }
+//
+//    /**
+//     * Draws the robot's current pose to FTC Dashboard using a circle and a heading line.
+//     */
+//    private void drawRobotToDashboard() {
+//        TelemetryPacket packet = new TelemetryPacket();
+//        Canvas fieldOverlay = packet.fieldOverlay().drawImage("C:\\Users\\robotics5143_crxcs\\StudioProjects\\BioBuzz5143v1\\TeamCode\\src\\main\\java\\org\\firstinspires\\ftc\\teamcode\\xcentrics\\OpModes\\TeleOp\\Comp\\biobuzz-custom-field-images-meepmeep-compatible-printer-v0-834lq6c925ph1.png",0,0,144,144);
+//
+//        Pose currentPose = robot.follower.pose();
+//        double robotRadius = 9.0; // Assuming a 18x18 inch robot (9 inch radius)
+//
+//        // Draw robot body (Circle)
+//        fieldOverlay.setStrokeWidth(1);
+//        fieldOverlay.setStroke("#3F51B5"); // Indigo color
+//        fieldOverlay.strokeCircle(currentPose.x(), currentPose.y(), robotRadius);
+//
+//        // Calculate and draw heading line
+//        double heading = currentPose.heading();
+//        double lineEndX = currentPose.x() + robotRadius * Math.cos(heading);
+//        double lineEndY = currentPose.y() + robotRadius * Math.sin(heading);
+//
+//        fieldOverlay.setStroke("#FF9800"); // Orange color for heading
+//        fieldOverlay.strokeLine(currentPose.x(), currentPose.y(), lineEndX, lineEndY);
+//
+//        // Send the packet to FTC Dashboard
+//        dashboard.sendTelemetryPacket(packet);
+//    }
 }

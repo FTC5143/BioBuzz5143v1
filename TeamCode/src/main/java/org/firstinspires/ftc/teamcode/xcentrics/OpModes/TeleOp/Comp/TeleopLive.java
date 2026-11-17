@@ -1,22 +1,36 @@
 package org.firstinspires.ftc.teamcode.xcentrics.OpModes.TeleOp.Comp;
 
 
-import com.acmerobotics.dashboard.config.Config;
+//import com.acmerobotics.dashboard.config.Config;
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 
 import org.firstinspires.ftc.teamcode.xcentrics.OpModes.TeleOp.LiveTeleopBase;
+import org.firstinspires.ftc.teamcode.xcentrics.components.live.LauncherConfig;
 import org.firstinspires.ftc.teamcode.xcentrics.robots.Robot;
 
-@Config
+@Configurable
 @TeleOp(name = "TeleOp")
 public class TeleopLive extends LiveTeleopBase {
+    private enum PidGain {
+        P, I, D, F
+    }
+
     private DrivePowers drivePowers;
+    private PidGain selectedPidGain = PidGain.P;
+    private boolean pidTuningMode;
+    private boolean previousTuningToggle;
+    private boolean previousA;
+    private boolean previousB;
+    private boolean previousX;
+    private boolean previousY;
+    private boolean previousDpadUp;
+    private boolean previousDpadDown;
     // Simulated robot position state
     private double robotX = -60.0;
     private double robotY = -60.0;
@@ -25,7 +39,7 @@ public class TeleopLive extends LiveTeleopBase {
     private double lastTime = 0.0;
     private double progressT = 0.0;
     private final double pathDurationSec = 8.0;
-    public static double p = 0.25;
+    public static volatile double p = 0.25;
     @Override
     public void on_init() {
         robot.follower.setPose(robot.getRobotPose());
@@ -130,18 +144,84 @@ public class TeleopLive extends LiveTeleopBase {
         } else {
            // robot.intake.stopIntake();
         }
-        if(gamepad2.dpad_down || gamepad1.dpad_down){
+        robot.panelsTelemetry.addData("fly speed:", robot.shooter.fly.getVelocity());
+        robot.panelsTelemetry.addData("fly target:", robot.shooter.TARGET_SPEED);
+        robot.panelsTelemetry.update();
+        updatePidTuning();
+
+        if(gamepad1.dpad_down || (!pidTuningMode && gamepad2.dpad_down)){
             robot.intake.lowerFlower();
-        } else if (gamepad2.dpad_up || gamepad1.dpad_up){
+        } else if (gamepad1.dpad_up || (!pidTuningMode && gamepad2.dpad_up)){
             robot.intake.raiseFlower();
         }
 
-
+        robot.addData("PID tuning", pidTuningMode
+                ? "ON - " + selectedPidGain + " (A=P, B=I, X=D, Y=F, dpad +/-)"
+                : "OFF (gamepad2 right stick button toggles)");
+        robot.addData("Shooter PIDF", String.format("%.6f / %.6f / %.6f / %.6f",
+                LauncherConfig.p, LauncherConfig.i, LauncherConfig.d, LauncherConfig.f));
         robot.addData("Robot Pose: ",robot.getRobotPose());
         robot.addData("Follower Headding: ",Math.toDegrees(robot.follower.pose().heading()));
         robot.addData("Follower Pose: ",robot.follower.pose());
         robot.addData("path:",robot.follower.currentPath() != null ? robot.follower.currentPath() : "null");
-        robot.addData("fly speed: ",robot.shooter.fly.motor.getVelocity());
+        robot.addData("fly speed: ",robot.shooter.fly.getVelocity());
         robot.updateTelemetry();
+    }
+
+    private void updatePidTuning() {
+        if (gamepad2.right_stick_button && !previousTuningToggle) {
+            pidTuningMode = !pidTuningMode;
+        }
+
+        boolean aPressed = gamepad2.a && !previousA;
+        boolean bPressed = gamepad2.b && !previousB;
+        boolean xPressed = gamepad2.x && !previousX;
+        boolean yPressed = gamepad2.y && !previousY;
+        boolean dpadUpPressed = gamepad2.dpad_up && !previousDpadUp;
+        boolean dpadDownPressed = gamepad2.dpad_down && !previousDpadDown;
+
+        if (pidTuningMode) {
+            if (aPressed) {
+                selectedPidGain = PidGain.P;
+            } else if (bPressed) {
+                selectedPidGain = PidGain.I;
+            } else if (xPressed) {
+                selectedPidGain = PidGain.D;
+            } else if (yPressed) {
+                selectedPidGain = PidGain.F;
+            } else if (dpadUpPressed && gamepad2.ps) {
+                adjustSelectedPidGain(100);
+            } else if (dpadDownPressed && gamepad2.ps) {
+                adjustSelectedPidGain(-100);
+            }else if (dpadUpPressed) {
+            adjustSelectedPidGain(1);
+        } else if (dpadDownPressed) {
+            adjustSelectedPidGain(-1);}
+        }
+
+        previousTuningToggle = gamepad2.right_stick_button;
+        previousA = gamepad2.a;
+        previousB = gamepad2.b;
+        previousX = gamepad2.x;
+        previousY = gamepad2.y;
+        previousDpadUp = gamepad2.dpad_up;
+        previousDpadDown = gamepad2.dpad_down;
+    }
+
+    private void adjustSelectedPidGain(double direction) {
+        switch (selectedPidGain) {
+            case P:
+                LauncherConfig.p = Math.max(0, LauncherConfig.p + direction * 0.01);
+                break;
+            case I:
+                LauncherConfig.i = Math.max(0, LauncherConfig.i + direction * 0.01);
+                break;
+            case D:
+                LauncherConfig.d = Math.max(0, LauncherConfig.d + direction * 0.01);
+                break;
+            case F:
+                LauncherConfig.f = Math.max(0, LauncherConfig.f + direction * 0.01);
+                break;
+        }
     }
 }

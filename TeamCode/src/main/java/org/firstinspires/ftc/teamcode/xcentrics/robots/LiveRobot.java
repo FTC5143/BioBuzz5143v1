@@ -41,6 +41,7 @@ public class LiveRobot extends Robot{
        lastPose = follower.pose();
     }
     public void startup(){
+        super.startup();
         isRed = true;
     }
     @Override

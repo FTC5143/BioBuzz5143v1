@@ -5,11 +5,9 @@ package org.firstinspires.ftc.teamcode.xcentrics.robots;
 
 //port static org.firstinspires.ftc.teamcode.xcentrics.components.live.Turret.flyError;
 
-
-import android.text.Spannable;
-
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.bylazar.telemetry.TelemetryManager;
+import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -21,25 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-
-class RobotConfig {
-    // Interval in cycles at which we call update on al the components
-
-    public static int COMPONENT_UPDATE_CYCLE = 1;
-    // Interval in cycles at which we bulk read from Rev Hub 1
-
-    public static int BULK_READ_1_CYCLE = 1;
-    // Interval in cycles at which we bulk read from Rev Hub 2
-
-    public static int BULK_READ_2_CYCLE = 5;
-    // Interval in cycles at which we send telemetry to the phone
-
-    public static int TELEMETRY_CYCLE = 40;
-    // Interval in cycles at which we calculate cycle frequency
-
-    public static int FREQ_CHECK_CYCLE = 40;
-    //what aliance we are on
-}
 
 
 public class Robot {
@@ -66,8 +45,6 @@ public class Robot {
 
     Telemetry telemetry;
 
-    TelemetryPacket packet = new TelemetryPacket();
-
     protected long last_update = System.nanoTime();
     protected int update_freq = 0;
 
@@ -76,8 +53,8 @@ public class Robot {
     Runnable update_thread;
 
     List<LynxModule> expansion_hubs;
-    FtcDashboard dashboard = FtcDashboard.getInstance();
 
+    public TelemetryManager panelsTelemetry;
 
     // The Update Thread
     // Should be called as fast as possible. Does all reads and writes to the rev hub
@@ -109,6 +86,7 @@ public class Robot {
         registerHardware(this.hwmap);
 
         this.telemetry.setDisplayFormat(Telemetry.DisplayFormat.MONOSPACE); // Begone jumpy telemetry
+        panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     }
 
 
@@ -159,7 +137,6 @@ public class Robot {
 
         // Update telemetry on the dashboard and on the phones
         if (cycle % RobotConfig.TELEMETRY_CYCLE == 0) {
-            packet = new TelemetryPacket();
             updateTelemetry();
 
             for (Component component : components) {
@@ -167,7 +144,7 @@ public class Robot {
             }
 
             telemetry.update();
-            dashboard.sendTelemetryPacket(packet);
+            //panelsTelemetry.update();
         }
 
         // Recalculate our update thread frequency
@@ -195,11 +172,10 @@ public class Robot {
 
         addData("[RBT "+name+"]", components.size()+" components");
         addData("FREQ", update_freq);
-        telemetry.update();
     }
     public void addData(String caption, Object value){
         telemetry.addData(caption,value);
-        packet.put(caption,value);
+        panelsTelemetry.debug(caption + ":" + value);
     }
 
     public void registerComponent(Component component) {
