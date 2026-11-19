@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.LiveAutoBase;
 import org.firstinspires.ftc.teamcode.xcentrics.paths.BlueAutoPaths;
 import org.firstinspires.ftc.teamcode.xcentrics.paths.Paths1;
 
-@Autonomous(name = "Two Tip Auto Blue", group = "Auto")
+@Autonomous(name = "Two Tip Auto Blue", group = "Blue")
 public class TwoTipBlue extends LiveAutoBase {
     private static int autoState = 0;
     private BlueAutoPaths paths = new BlueAutoPaths();

@@ -49,13 +49,13 @@ public class Shooter extends Component {
     public void update(LinearOpMode opmode) {
         super.update(opmode);
         applyVelocityPIDFCoefficients();
-        if(Math.abs(toRPM(fly.getVelocity()) - TARGET_SPEED) < 50 && TARGET_SPEED != 0){
+        if(Math.abs((fly.getVelocity()) - TARGET_SPEED) < 50 && TARGET_SPEED != 0){
             gate.queue_power(1);
         } else {
             gate.queue_power(0);
         }
         if(TARGET_SPEED >-1) {
-            fly.setVelocity(toTicksPerSecond(TARGET_SPEED));
+            fly.setVelocity((TARGET_SPEED));
         } else {
             fly.setPower(-0.5);
         }
@@ -65,7 +65,7 @@ public class Shooter extends Component {
     @Override
     public void updateTelemetry(Telemetry telemetry) {
         robot.panelsTelemetry.addData("fly target:", TARGET_SPEED);
-        robot.panelsTelemetry.addData("fly speed: ",toRPM(fly.getVelocity()));
+        robot.panelsTelemetry.addData("fly speed: ",(fly.getVelocity()));
         robot.panelsTelemetry.addData("p: ",LauncherConfig.p);
         robot.panelsTelemetry.addData("i: ",LauncherConfig.i);
         robot.panelsTelemetry.addData("d: ",LauncherConfig.d);
@@ -78,12 +78,6 @@ public class Shooter extends Component {
 
     }
 
-    private double toRPM(double tps){
-        return tps * 60.0 / 28.0;
-    }
-    private double toTicksPerSecond(double rpm) {
-        return rpm * 28.0 / 60.0;
-    }
 
     private void applyVelocityPIDFCoefficients() {
         double p = LauncherConfig.p;

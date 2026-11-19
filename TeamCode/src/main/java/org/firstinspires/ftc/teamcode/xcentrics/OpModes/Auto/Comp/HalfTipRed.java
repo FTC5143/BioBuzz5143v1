@@ -30,6 +30,7 @@ public class HalfTipRed extends LiveAutoBase {
         switch (autoState){
             case 0:
                 robot.halt(wait);
+                robot.intake.intake();
                 robot.shooter.spinUp();
                 robot.halt(5);
                 robot.shooter.spinDown();
@@ -42,7 +43,6 @@ public class HalfTipRed extends LiveAutoBase {
                     robot.intake.lowerFlower();
                     robot.halt(1);
                     robot.intake.intake();
-                    robot.halt(3);
                     followPath(paths.flowerPower());
                     autoState++;
                     break;
@@ -50,6 +50,7 @@ public class HalfTipRed extends LiveAutoBase {
 
             case 2:
                 if(!robot.follower.isBusy()){
+                    robot.halt(3);
                     robot.intake.raiseFlower();
                     followPath(paths.scoreFlowerPOWER());
                     robot.intake.raiseFlower();

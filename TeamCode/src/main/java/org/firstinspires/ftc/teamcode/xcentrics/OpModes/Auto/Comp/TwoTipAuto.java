@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.LiveAutoBase;
 import org.firstinspires.ftc.teamcode.xcentrics.paths.Paths1;
 
-@Autonomous(name = "Two Tip Auto", group = "Auto")
+@Autonomous(name = "Two Tip Auto", group = "Red")
 public class TwoTipAuto extends LiveAutoBase {
     private static int autoState = 0;
     private Paths1 paths = new Paths1();

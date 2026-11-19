@@ -44,7 +44,6 @@ public class HalfTipBlue extends LiveAutoBase {
                     robot.intake.lowerFlower();
                     robot.halt(1);
                     robot.intake.intake();
-                    robot.halt(3);
                     followPath(paths.flowerPower());
                     autoState++;
                     break;
@@ -52,6 +51,7 @@ public class HalfTipBlue extends LiveAutoBase {
 
             case 2:
                 if(!robot.follower.isBusy()){
+                    robot.halt(3);
                     robot.intake.raiseFlower();
                     followPath(paths.scoreFlowerPOWER());
                     robot.intake.raiseFlower();

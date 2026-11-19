@@ -4,9 +4,9 @@ import com.bylazar.configurables.annotations.Configurable;
 
 @Configurable
 public class LauncherConfig {
-    public static volatile double p = 1;
+    public static volatile double p = 5;
     public static volatile double i = 0;
     public static volatile double d = 0;
-    public static volatile double f = 13;
-    public static volatile double speed = 2600;
+    public static volatile double f = 12.5;
+    public static volatile double speed = 1250;
 }
