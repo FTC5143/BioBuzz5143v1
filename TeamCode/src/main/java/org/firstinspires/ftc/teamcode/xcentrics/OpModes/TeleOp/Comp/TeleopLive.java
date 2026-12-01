@@ -155,17 +155,14 @@ public class TeleopLive extends LiveTeleopBase {
             robot.intake.raiseFlower();
         }
 
-        robot.addData("PID tuning", pidTuningMode
-                ? "ON - " + selectedPidGain + " (A=P, B=I, X=D, Y=F, dpad +/-)"
-                : "OFF (gamepad2 right stick button toggles)");
-        robot.addData("Shooter PIDF", String.format("%.6f / %.6f / %.6f / %.6f",
-                LauncherConfig.p, LauncherConfig.i, LauncherConfig.d, LauncherConfig.f));
-        robot.addData("Robot Pose: ",robot.getRobotPose());
-        robot.addData("Follower Headding: ",Math.toDegrees(robot.follower.pose().heading()));
-        robot.addData("Follower Pose: ",robot.follower.pose());
-        robot.addData("path:",robot.follower.currentPath() != null ? robot.follower.currentPath() : "null");
-        robot.addData("fly speed: ",robot.shooter.fly.getVelocity());
-        robot.updateTelemetry();
+        if(gamepad2.triangle){
+            LauncherConfig.speed += 1;
+            robot.halt(0.1);
+        } else if(gamepad2.cross){
+            LauncherConfig.speed -= 1;
+            robot.halt(0.1);
+        }
+
     }
 
     private void updatePidTuning() {

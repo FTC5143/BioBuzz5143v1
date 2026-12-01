@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.xcentrics.components.live;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -13,11 +14,12 @@ import org.firstinspires.ftc.teamcode.xcentrics.robots.Robot;
 import org.firstinspires.ftc.teamcode.xcentrics.util.qus.CRServoQUS;
 import org.firstinspires.ftc.teamcode.xcentrics.util.qus.DcMotorQUS;
 import org.firstinspires.ftc.teamcode.xcentrics.util.qus.ServoQUS;
-
+@Configurable
 public class intake extends Component {
     private DcMotorQUS intake;
     private CRServoQUS inl, inr;
     private ServoQUS flower;
+    public static double flowerMIn = 0.18, flowerMax = 0.75;
 
 
     public intake(LiveRobot robot) {
@@ -72,10 +74,10 @@ public class intake extends Component {
         setPower(-1);
     }
     public void lowerFlower(){
-        flower.queue_position(0);
+        flower.queue_position(flowerMIn);
     }
 
     public void raiseFlower(){
-        flower.queue_position(0.6);
+        flower.queue_position(flowerMax);
     }
 }

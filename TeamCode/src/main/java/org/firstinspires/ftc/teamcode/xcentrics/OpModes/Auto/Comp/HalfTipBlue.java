@@ -1,11 +1,12 @@
 package org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.Comp;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.LiveAutoBase;
 import org.firstinspires.ftc.teamcode.xcentrics.paths.BlueHalfAuto;
 import org.firstinspires.ftc.teamcode.xcentrics.paths.HalfTipPaths;
-
+@Configurable
 @Autonomous(name = "Half Tip Blue", group = "Blue")
 public class HalfTipBlue extends LiveAutoBase {
     private BlueHalfAuto paths = new BlueHalfAuto();

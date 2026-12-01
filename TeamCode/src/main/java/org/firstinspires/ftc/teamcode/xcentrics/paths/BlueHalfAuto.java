@@ -11,7 +11,7 @@ public class BlueHalfAuto {
     private final Pose start = poseFactory.of(60.7208, 133.2256, 90);
     private final Pose flowerReady = poseFactory.of(45.813, 122.5896, 90);
     private final Pose flowerReadyControl1 = poseFactory.of(53.1235, 111.627, 0);
-    private final Pose flowerPower = poseFactory.of(46.8354, 125, 90);
+    private final Pose flowerPower = poseFactory.of(46.8354, 127, 90);
     private final Pose scoreFlowerPOWER = poseFactory.of(59.5878, 133.2618, 90);
     private final Pose scoreFlowerPOWERControl1 = poseFactory.of(52.853, 104.825, 0);
     private final Pose point4Start = poseFactory.of(59.5878, 133.2618, 90);
