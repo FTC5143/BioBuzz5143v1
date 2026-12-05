@@ -53,7 +53,7 @@ public class Shooter extends Component {
             if (targetReachedTime == -1) {
                 targetReachedTime = System.currentTimeMillis();
             }
-            if (System.currentTimeMillis() - targetReachedTime >= 500) {
+            if (System.currentTimeMillis() - targetReachedTime >= 200) {
                 gate.queue_power(LauncherConfig.WINDMILL_POWER);
             } else {
                 gate.queue_power(0);

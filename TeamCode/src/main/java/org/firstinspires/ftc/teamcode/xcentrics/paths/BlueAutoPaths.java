@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.xcentrics.paths;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -9,21 +11,16 @@ public class BlueAutoPaths {
 
     public static PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    public final Pose start = poseFactory.of(55.4978, 9.0044, -90);
-    public final Pose path1 = poseFactory.of(8.9915, 11.9666, -90);
-    public final Pose path1Control1 = poseFactory.of(26.6988, 25.2602, 0);
-    public final Pose point2Start = poseFactory.of(8.9915, 11.9666, -90);
-    public final Pose point2 = poseFactory.of(59.6951, 135.5574, 90);
-    public final Pose point2Control1 = poseFactory.of(33.1331, 83.1535, 0);
-    public final Pose point2Control2 = poseFactory.of(30.3276, 96.1262, 0);
-    public final Pose flowerready = poseFactory.of(46.6934, 118.1541, 90);
-    public final Pose flowerreadyControl1 = poseFactory.of(52.8945, 104.9858, 0);
-    public final Pose point4 = poseFactory.of(46.3031, 123.3569, 90);
-    public final Pose point5 = poseFactory.of(59.84, 132.0084, 90);
-    public final Pose point5Control1 = poseFactory.of(51.9807, 102.6102, 0);
-    public final Pose point6Start = poseFactory.of(59.84, 132.0084, 90);
-    public final Pose point6 = poseFactory.of(10.1755, 122.1578, 0);
-    public final Pose point6Control1 = poseFactory.of(59.2587, 110.7255, 0);
+    private final Pose start = poseFactory.of(56, 8, 270);
+    private final Pose path1 = poseFactory.of(8.7739, 9.2683, 270);
+    private final Pose path1Control1 = poseFactory.of(25.2837, 28.9957, 0);
+    private final Pose point2 = poseFactory.of(58.9371, 118.9483, 270);
+    private final Pose point2Control1 = poseFactory.of(19.2855, 116.6621, 0);
+    private final Pose point3 = poseFactory.of(59.511, 132.9399, 90);
+    private final Pose point4 = poseFactory.of(46.69, 126.8416, 90);
+    private final Pose point4Control1 = poseFactory.of(54.6133, 107.4286, 0);
+    private final Pose point5 = poseFactory.of(46.5477, 129.8295, 90);
+    private final Pose point6 = poseFactory.of(12.5906, 120.1545, 90);
 
     public Pose startPose() {
         return start;
@@ -34,22 +31,22 @@ public class BlueAutoPaths {
     }
 
     public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2Control2, point2).linear(point2Start, point2);
+        return Paths.curve(path1, point2Control1, point2).constant(point2);
     }
 
-    public Path flowerready() {
-        return Paths.curve(point2, flowerreadyControl1, flowerready).constant(flowerready);
+    public Path path3() {
+        return Paths.line(point2, point3).constant(point3);
     }
 
     public Path path4() {
-        return Paths.line(flowerready, point4).constant(point4);
+        return Paths.curve(point3, point4Control1, point4).constant(point4);
     }
 
     public Path path5() {
-        return Paths.curve(point4, point5Control1, point5).constant(point5);
+        return Paths.line(point4, point5).constant(point5);
     }
 
     public Path path6() {
-        return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
+        return Paths.line(point5, point6).constant(point6);
     }
 }
