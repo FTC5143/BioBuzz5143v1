@@ -18,6 +18,14 @@ public class HalfTipRed extends LiveAutoBase {
     }
 
     @Override
+    protected void triggerParkFailsafe() {
+        if (autoState < 3) {
+            followPath(paths.path4());
+            autoState = 3;
+        }
+    }
+
+    @Override
     public void on_start() {
 
     }

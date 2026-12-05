@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.Comp;
 
 
+import com.bylazar.field.Canvas;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
@@ -18,8 +19,16 @@ public class TwoTipBlue extends LiveAutoBase {
 
     @Override
     public void on_init() {
-        robot.follower.setPose(paths.start);
+        robot.follower.setPose(paths.startPose());
         autoState = 0;
+    }
+
+    @Override
+    protected void triggerParkFailsafe() {
+        if (autoState < 8) {
+            followPath(paths.path6());
+            autoState = 8;
+        }
     }
 
     @Override

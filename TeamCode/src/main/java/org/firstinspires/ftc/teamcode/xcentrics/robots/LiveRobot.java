@@ -1,11 +1,14 @@
 package org.firstinspires.ftc.teamcode.xcentrics.robots;
 
 
+import com.bylazar.field.FieldManager;
+import com.bylazar.field.PanelsField;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.pedroPathing.FollowerPIDConfig;
 import org.firstinspires.ftc.teamcode.xcentrics.components.live.Shooter;
 import org.firstinspires.ftc.teamcode.xcentrics.components.live.Wall;
 import org.firstinspires.ftc.teamcode.xcentrics.components.live.intake;
@@ -37,8 +40,10 @@ public class LiveRobot extends Robot{
     @Override
     public void update(){
         super.update();
+        FollowerPIDConfig.updateFollowerPID(follower);
         follower.update();
-       lastPose = follower.pose();
+        lastPose = follower.pose();
+        drawRobotToPanels();
     }
     public void startup(){
         super.startup();
@@ -60,6 +65,39 @@ public class LiveRobot extends Robot{
      */
     public Pose getRobotPose() {
         return follower.pose();
+    }
+
+    /**
+     * Draws the robot's current position, body (circle), and heading vector (line)
+     * on FTC Panels Field View.
+     */
+    public void drawRobotToPanels() {
+        if (follower == null) return;
+
+        Pose currentPose = follower.pose();
+        double x = currentPose.x();
+        double y = currentPose.y();
+        double heading = currentPose.heading();
+
+        FieldManager field = PanelsField.INSTANCE.getField();
+        field.setOffsets(PanelsField.INSTANCE.getPresets().getPEDRO_PATHING());
+
+        // 1. Draw Robot Body (Blue circle with white outline, 9" radius for 18x18" robot)
+        field.setStyle("blue", "white", 2.0);
+        field.moveCursor(x, y);
+        field.circle(9.0);
+
+        // 2. Draw Robot Heading Vector (Red line extending from center)
+        double headingLength = 12.0;
+        double endX = x + headingLength * Math.cos(heading);
+        double endY = y + headingLength * Math.sin(heading);
+
+        field.setStyle("transparent", "red", 3.0);
+        field.moveCursor(x, y);
+        field.line(endX, endY);
+
+        // 3. Dispatch frame update to Panels Field View
+        field.update();
     }
     private volatile long startTime = 0; // in nanoseconds
     public void halt(double seconds) {

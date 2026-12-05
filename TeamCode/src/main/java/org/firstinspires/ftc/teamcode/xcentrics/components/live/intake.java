@@ -19,7 +19,7 @@ public class intake extends Component {
     private DcMotorQUS intake;
     private CRServoQUS inl, inr;
     private ServoQUS flower;
-    public static double flowerMIn = 0.18, flowerMax = 0.75;
+    public static double flowerMIn = 0.6, flowerMax = 0;
 
 
     public intake(LiveRobot robot) {

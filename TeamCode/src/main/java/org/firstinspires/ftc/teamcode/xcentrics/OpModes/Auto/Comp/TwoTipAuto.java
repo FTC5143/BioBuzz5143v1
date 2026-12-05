@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.Comp;
 
-;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.xcentrics.OpModes.Auto.LiveAutoBase;
@@ -17,8 +15,16 @@ public class TwoTipAuto extends LiveAutoBase {
 
     @Override
     public void on_init() {
-        robot.follower.setPose(new Pose(55.4978, 9.0044, Math.toRadians(-90)));
+        robot.follower.setPose(paths.startPose());
         autoState = 0;
+    }
+
+    @Override
+    protected void triggerParkFailsafe() {
+        if (autoState < 8) {
+            followPath(paths.path6());
+            autoState = 8;
+        }
     }
 
     @Override

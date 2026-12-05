@@ -27,6 +27,10 @@ public class Paths1 {
     private final Pose point6 = poseFactory.of(10.1755, 122.1578, 0);
     private final Pose point6Control1 = poseFactory.of(59.2587, 110.7255, 0);
 
+    public Pose startPose() {
+        return start;
+    }
+
     public Path path1() {
         return Paths.curve(start, path1Control1, path1).constant(path1);
     }
